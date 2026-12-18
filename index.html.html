@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembuat ringkasan khutbah Jum'at</title>
+<meta name="description" content="A generator for weekly Friday sermon (khutbah Jumat) summary posts in Indonesian. Pick one of five green-and-cream Instagram Story designs, type the theme and summary points, upload the khutbah photo as the background, and download a 1080×1920 image. Works like a social media post template maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courgette&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5EEDC,#0F2219);--panel:light-dark(#FFFDF6,#173327);--ink:light-dark(#1E3A2C,#EDE6D3);--mute:light-dark(#4E7A5F,#A9C4B0);--line:light-dark(#E0D5BA,#2C4C3D);--field:light-dark(#fff,#10271D);--g:#1F4D3A;--sage:#8DB596;--cr:#F5EEDC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+h2{font-size:22px;line-height:1.2;margin:0 0 14px;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#1F4D3A;color:#F5EEDC;background-image:radial-gradient(circle at 0 0,transparent 58px,rgba(245,238,220,.08) 59px,rgba(245,238,220,.08) 61px,transparent 62px),radial-gradient(circle at 100% 0,transparent 58px,rgba(245,238,220,.08) 59px,rgba(245,238,220,.08) 61px,transparent 62px),radial-gradient(circle at 0 100%,transparent 58px,rgba(245,238,220,.08) 59px,rgba(245,238,220,.08) 61px,transparent 62px),radial-gradient(circle at 100% 100%,transparent 58px,rgba(245,238,220,.08) 59px,rgba(245,238,220,.08) 61px,transparent 62px);background-size:96px 96px}
+.top .wrap{padding-block:30px 34px}
+.top h1{font:400 clamp(34px,6vw,50px)/1.05 Courgette,cursive;margin:4px 0 10px}
+.top p{margin:0;max-width:60ch;color:#CFE0C9}
+.top .who{font-weight:600;color:#F5EEDC;font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+  <p class="who">Pemuda Ngabarin</p>
+  <h1>Ringkasan khutbah Jum'at</h1>
+  <p>Pilih desain, isi ringkasan, unggah foto khutbah, lalu unduh gambarnya untuk Instagram Story (1080 × 1920).</p>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:start;padding-block:26px 64px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:20px}
+.designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.designs label{cursor:pointer;display:grid;gap:6px;text-align:center;font-size:14px;font-weight:500}
+.designs input{position:absolute;opacity:0;pointer-events:none}
+.designs canvas{width:100%;aspect-ratio:9/16;border-radius:12px;border:3px solid transparent;background:#1F4D3A;display:block}
+.designs input:checked+canvas{border-color:var(--sage);box-shadow:0 0 0 2px var(--g)}
+.designs input:focus-visible+canvas{outline:3px solid var(--sage);outline-offset:2px}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label,.lbl{font-weight:600;font-size:15px}
+.f small{color:var(--mute);font-size:13px}
+input[type=text],input[type=date],textarea{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);font-size:16px}
+textarea{resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.drop{display:grid;place-items:center;gap:4px;text-align:center;border:2px dashed var(--sage);border-radius:16px;padding:22px 14px;cursor:pointer;background:color-mix(in srgb,var(--sage) 10%,transparent)}
+.drop.over{background:color-mix(in srgb,var(--sage) 28%,transparent)}
+.drop strong{font-size:16px}.drop span{font-size:13px;color:var(--mute)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.photo-on{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.photo-on img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.range{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px}
+.range input{width:100%;accent-color:#2F6B4F;min-height:32px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;font-weight:500}
+.btn.main{background:#1F4D3A;border-color:#1F4D3A;color:#F5EEDC;font-weight:600;flex:1}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.note{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--sage) 16%,transparent);border-radius:12px;padding:8px 8px 8px 14px;font-size:14px;margin:0 0 16px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.preview canvas{width:100%;aspect-ratio:9/16;border-radius:18px;display:block;box-shadow:0 18px 40px rgba(15,34,25,.25);background:#1F4D3A}
+.actions{display:flex;gap:10px;margin-top:16px}
+#msg{min-height:24px;font-size:14px;color:var(--mute);margin:10px 0 0}
+#manual{margin-top:14px;font-size:14px}
+#manual img{width:100%;border-radius:12px;margin-top:8px}
+.link{background:none;border:0;padding:6px 0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;min-height:32px}
+@media(min-width:861px){.preview{position:sticky;top:16px}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.preview{max-width:420px;width:100%;margin-inline:auto}}
+</style>
+<main class="wrap grid">
+<form id="form" autocomplete="off">
+  <section class="step">
+    <h2>Pilih desain</h2>
+    <div class="designs" role="radiogroup" aria-label="Desain">
+      <label><input type="radio" name="design" id="d-arch" value="arch" checked><canvas id="t-arch" width="216" height="384" aria-hidden="true"></canvas>Lengkung</label>
+      <label><input type="radio" name="design" id="d-wave" value="wave"><canvas id="t-wave" width="216" height="384" aria-hidden="true"></canvas>Gelombang</label>
+      <label><input type="radio" name="design" id="d-light" value="light"><canvas id="t-light" width="216" height="384" aria-hidden="true"></canvas>Terang</label>
+      <label><input type="radio" name="design" id="d-glass" value="glass"><canvas id="t-glass" width="216" height="384" aria-hidden="true"></canvas>Kartu kaca</label>
+      <label><input type="radio" name="design" id="d-frame" value="frame"><canvas id="t-frame" width="216" height="384" aria-hidden="true"></canvas>Bingkai</label>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2>Isi ringkasan</h2>
+    <p class="note"><span>Isian di bawah hanya contoh. Ganti dengan khutbah minggu ini.</span><span><button type="button" class="btn small" id="clear">Kosongkan</button> <button type="button" class="btn small" id="sample">Isi contoh</button></span></p>
+
+    <div class="f">
+      <span class="lbl">Foto khutbah</span>
+      <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><strong>Pilih atau tarik foto ke sini</strong><span>JPG atau PNG. Bisa juga tempel (Ctrl+V).</span></label>
+      <div class="photo-on" id="photoOn" hidden><img id="thumb" alt="Foto terpilih"><span id="fname"></span><button type="button" class="btn small" id="rmPhoto">Hapus foto</button></div>
+    </div>
+
+    <div class="two">
+      <div class="f"><label for="tgl">Tanggal</label><input type="date" id="tgl"></div>
+      <div class="f"><label for="khatib">Khatib</label><input type="text" id="khatib" value="Ust. Fulan"></div>
+    </div>
+    <div class="f"><label for="masjid">Masjid</label><input type="text" id="masjid" value="Masjid Al-Ikhlas"></div>
+    <div class="f"><label for="tema">Tema khutbah</label><input type="text" id="tema" value="Menjaga lisan di era media sosial"></div>
+    <div class="f">
+      <label for="poin">Poin ringkasan</label>
+      <textarea id="poin" rows="6">Lisan bisa mengangkat derajat seseorang, tapi juga bisa menjatuhkannya.
+Tulisan dan komentar di media sosial juga termasuk ucapan yang akan dimintai pertanggungjawaban.
+Sebelum bicara atau mengunggah, pastikan isinya benar, baik, dan bermanfaat.
+Biasakan diam bila tidak ada kebaikan yang bisa disampaikan.</textarea>
+      <small>Satu poin per baris, maksimal 5. Tulisan otomatis mengecil kalau panjang.</small>
+    </div>
+    <div class="f"><label for="kutipan">Kutipan ayat atau hadits <small>(boleh dikosongkan)</small></label><textarea id="kutipan" rows="2">Barangsiapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.</textarea></div>
+    <div class="f"><label for="sumber">Sumber kutipan</label><input type="text" id="sumber" value="HR. Bukhari dan Muslim" placeholder="mis. QS. Al-Kautsar: 2"></div>
+
+    <details>
+      <summary>Pengaturan lain</summary>
+      <div class="two" style="margin-top:12px">
+        <div class="f"><label for="akun">Nama akun</label><input type="text" id="akun" value="Pemuda Ngabarin"></div>
+        <div class="f"><label for="handle">Username</label><input type="text" id="handle" value="" placeholder="@namaakun"></div>
+      </div>
+      <div class="f"><label for="tagar">Tagar</label><input type="text" id="tagar" value="#JumatBerkah"></div>
+      <div class="range">
+        <label for="blur">Blur foto</label><input type="range" id="blur" min="0" max="24" value="8">
+        <label for="shade">Gelap lapisan</label><input type="range" id="shade" min="20" max="95" value="55">
+        <label for="fx">Geser kiri–kanan</label><input type="range" id="fx" min="0" max="100" value="50">
+        <label for="fy">Geser atas–bawah</label><input type="range" id="fy" min="0" max="100" value="50">
+      </div>
+    </details>
+  </section>
+</form>
+
+<aside class="preview" aria-label="Hasil">
+  <section class="step">
+    <h2>Hasil &amp; unduh</h2>
+    <canvas id="out" width="1080" height="1920" role="img" aria-label="Pratinjau gambar ringkasan khutbah"></canvas>
+    <div class="actions"><button type="button" class="btn main" id="png">Unduh PNG</button><button type="button" class="btn" id="jpg">JPG</button></div>
+    <p id="msg" aria-live="polite"></p>
+    <button type="button" class="link" id="showManual">Tidak bisa mengunduh? Simpan manual</button>
+    <div id="manual" hidden><span>Tekan lama gambar ini (HP) atau klik kanan → Simpan gambar (komputer).</span><img id="manualImg" alt="Gambar ringkasan khutbah siap disimpan"></div>
+  </section>
+</aside>
+</main>
+
+<script>
+{
+const W=1080,H=1920,$=i=>document.getElementById(i);
+const G='#1F4D3A',G2='#2F6B4F',SAGE='#8DB596',CR='#F5EEDC',CR2='#E8DCC0',INK='#1E3A2C',MUTE='#4E7A5F',PALE='#CFE0C9',WHITE='#FFFDF6';
+const F=(w,s)=>`${w} ${s}px Lexend, system-ui, sans-serif`,S=s=>`${s}px Courgette, cursive`,gr=a=>`rgba(22,56,41,${a})`;
+const DESIGNS=[{id:'arch',blur:8,shade:55},{id:'wave',blur:2,shade:70},{id:'light',blur:10,shade:80},{id:'glass',blur:0,shade:75},{id:'frame',blur:0,shade:70}];
+const KEY='khutbah-gen-v1',FIELDS=['tgl','khatib','masjid','tema','poin','kutipan','sumber','akun','handle','tagar','fx','fy'];
+let cfg={};DESIGNS.forEach(d=>cfg[d.id]={blur:d.blur,shade:d.shade});
+let img=null,imgId=0,photoURL='';
+
+/* ---------- drawing helpers ---------- */
+function ls(c,v){if('letterSpacing' in c)c.letterSpacing=v+'px'}
+function wrap(c,t,m){const out=[];for(const p of String(t||'').split('\n')){let line='';for(let w of p.split(/\s+/).filter(Boolean)){while(c.measureText(w).width>m&&w.length>1){let i=w.length-1;while(i>1&&c.measureText(w.slice(0,i)).width>m)i--;if(line){out.push(line);line=''}out.push(w.slice(0,i));w=w.slice(i)}const t2=line?line+' '+w:w;if(!line||c.measureText(t2).width<=m)line=t2;else{out.push(line);line=w}}if(line)out.push(line)}return out}
+function lines(c,arr,x,y,lh,al='left'){c.textAlign=al;c.textBaseline='middle';arr.forEach((l,i)=>c.fillText(l,x,y+lh*i+lh/2));return arr.length*lh}
+function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function diamond(c,x,y,s,col){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=col;c.fillRect(-s/2,-s/2,s,s);c.restore()}
+function circle(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+function fitF(c,t,max,mk,size){let s=size;c.font=mk(s);while(s>20&&c.measureText(t).width>max){s-=2;c.font=mk(s)}return s}
+function pill(c,t,x,y,fs,o){c.font=F(o.w||500,fs);const tw=c.measureText(t).width,pw=tw+o.px*2,ph=fs*1.3+o.py*2,sx=o.al==='right'?x-pw:o.al==='left'?x:x-pw/2;rr(c,sx,y,pw,ph,ph/2);if(o.bg){c.fillStyle=o.bg;c.fill()}if(o.stroke){c.lineWidth=o.sw||4;c.strokeStyle=o.stroke;c.stroke()}c.fillStyle=o.fg;c.textAlign='center';c.textBaseline='middle';c.fillText(t,sx+pw/2,y+ph/2+1);return{w:pw,h:ph}}
+const P1=new Path2D('M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'),P2=new Path2D('M17 4l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2z');
+function brand(c,d,x,y,fs,col,al){if(!d.brand)return;c.font=F(600,fs);const tw=c.measureText(d.brand).width,iw=fs*1.15,gap=fs*.35,sx=al==='center'?x-(iw+gap+tw)/2:x;c.save();c.translate(sx,y-iw/2);c.scale(iw/24,iw/24);c.strokeStyle=col;c.lineWidth=1.8;c.lineJoin='round';c.lineCap='round';c.stroke(P1);c.stroke(P2);c.restore();c.fillStyle=col;c.textAlign='left';c.textBaseline='middle';c.fillText(d.brand,sx+iw+gap,y+1)}
+function kawung(c,y0,h,col){c.save();c.beginPath();c.rect(0,y0,W,h);c.clip();c.strokeStyle=col;c.lineWidth=2;for(let i=0;i<=W/96+1;i++)for(let j=Math.floor(y0/96);j<=(y0+h)/96+1;j++){c.beginPath();c.arc(i*96,j*96,60,0,Math.PI*2);c.stroke()}c.restore()}
+function segs(c,arr,cx,y,sep){arr=arr.filter(a=>a.t);const gap=40;let tot=0;arr.forEach(a=>{c.font=a.f;a.w=c.measureText(a.t).width;tot+=a.w});tot+=gap*(arr.length-1);let x=cx-tot/2;c.textAlign='left';c.textBaseline='middle';arr.forEach((a,i)=>{if(i)diamond(c,x-gap/2,y,10,sep);c.font=a.f;c.fillStyle=a.c;c.fillText(a.t,x,y);x+=a.w+gap})}
+function grad(c,y0,y1,st){const g=c.createLinearGradient(0,y0,0,y1);st.forEach(([p,col])=>g.addColorStop(p,col));return g}
+
+const FILTER=(()=>{try{const t=document.createElement('canvas').getContext('2d');t.filter='blur(2px)';return t.filter==='blur(2px)'}catch(e){return false}})();
+const cache=new Map();
+function layer(w,h,b,d){if(!img)return null;const k=[w,h,b,d.fx,d.fy,imgId].join();if(cache.has(k))return cache.get(k);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');const sc=Math.max(w/img.naturalWidth,h/img.naturalHeight)*(b?1.06:1),iw=img.naturalWidth*sc,ih=img.naturalHeight*sc,ix=(w-iw)*d.fx,iy=(h-ih)*d.fy;
+  if(!b)c.drawImage(img,ix,iy,iw,ih);
+  else if(FILTER){c.filter=`blur(${b}px)`;c.drawImage(img,ix,iy,iw,ih);c.filter='none'}
+  else{const f=Math.max(1,b/2),t=document.createElement('canvas');t.width=Math.ceil(w/f);t.height=Math.ceil(h/f);t.getContext('2d').drawImage(img,ix/f,iy/f,iw/f,ih/f);c.imageSmoothingQuality='high';c.drawImage(t,0,0,w,h)}
+  if(cache.size>16)cache.clear();cache.set(k,cv);return cv}
+function photo(c,d,x,y,w,h,b,ph){const L=layer(w,h,b,d);if(L)c.drawImage(L,x,y);else{c.fillStyle=ph;c.fillRect(x,y,w,h)}}
+
+/* ---------- summary block (auto-fits) ---------- */
+function block(c,o,s,draw){
+  const x=o.x,w=o.w,al=o.align||'center',cx=al==='center'?x+w/2:x,bot=o.y+o.h;let y=o.y;
+  if(o.band){if(o.title){const pad=28*s,px=40*s,lf=Math.round(22*s),tf=Math.round(o.tSize*s);c.font=F(700,tf);const tl=wrap(c,o.title,w-px*2),h=pad*2+lf*1.6+tl.length*tf*1.2;
+    if(draw){rr(c,x,y,w,h,20*s);c.fillStyle=o.band.bg;c.fill();c.font=F(600,lf);ls(c,lf*.28);c.fillStyle=o.band.label;lines(c,['TEMA'],x+w/2,y+pad,lf*1.6,'center');ls(c,0);c.font=F(700,tf);c.fillStyle=o.band.title;lines(c,tl,x+w/2,y+pad+lf*1.6,tf*1.2,'center')}
+    y+=h}}
+  else{
+    if(o.label){const lf=Math.round(23*s);c.font=F(600,lf);ls(c,lf*.26);const t=o.label.toUpperCase();
+      if(o.labelPill){const pw=c.measureText(t).width+48*s,ph=lf*1.3+16*s;if(draw){rr(c,cx-pw/2,y,pw,ph,ph/2);c.fillStyle=o.labelPill.bg;c.fill();c.fillStyle=o.labelPill.fg;lines(c,[t],cx,y+8*s,lf*1.3,'center')}y+=ph+14*s}
+      else{const ll=wrap(c,t,w);if(draw){c.fillStyle=o.labelC;lines(c,ll,cx,y,lf*1.45,al)}y+=ll.length*lf*1.45+8*s}
+      ls(c,0)}
+    if(o.title){const tf=Math.round(o.tSize*s);c.font=F(700,tf);const tl=wrap(c,o.title,w);if(draw){c.fillStyle=o.titleC;lines(c,tl,cx,y,tf*1.18,al)}y+=tl.length*tf*1.18}
+    if(o.sub){const sf=Math.round(24*s);c.font=F(400,sf);const sl=wrap(c,o.sub,w);y+=8*s;if(draw){c.fillStyle=o.subC;lines(c,sl,cx,y,sf*1.45,al)}y+=sl.length*sf*1.45}
+    if(o.divider&&(o.title||o.label)){y+=22*s;if(draw){c.fillStyle=o.divC;c.fillRect(cx-134*s,y+6*s,120*s,2*s);c.fillRect(cx+14*s,y+6*s,120*s,2*s);diamond(c,cx,y+7*s,14*s,o.divD)}y+=14*s}
+  }
+  const pts=o.points,head=y>o.y;
+  if(pts.length){
+    if(head)y+=28*s;
+    const pf=Math.round(o.pSize*s),lh=pf*1.45,n=o.num,g=(o.gap??24)*s;
+    pts.forEach((p,i)=>{c.font=F(400,pf);let pl,rowH;
+      if(n==='circle'){const d=Math.round(52*s),tx=x+d+22*s;pl=wrap(c,p,w-d-22*s);const off=Math.max(0,(d-lh)/2);rowH=Math.max(d,off+pl.length*lh);
+        if(draw){circle(c,x+d/2,y+d/2,d/2,o.numBg);c.fillStyle=o.numFg;c.font=F(600,Math.round(d*.48));c.textAlign='center';c.textBaseline='middle';c.fillText(String(i+1),x+d/2,y+d/2+1);c.font=F(400,pf);c.fillStyle=o.textC;lines(c,pl,tx,y+off,lh)}}
+      else if(n==='script'){const nw=74*s,pad=20*s,tx=x+nw+24*s;pl=wrap(c,p,w-nw-24*s);rowH=pad*2+pl.length*lh;
+        if(draw){c.fillStyle=o.rule;c.fillRect(x,y,w,2*s);c.font=S(Math.round(44*s));c.fillStyle=o.numC;lines(c,[String(i+1).padStart(2,'0')],x,y+pad,lh);c.font=F(400,pf);c.fillStyle=o.textC;lines(c,pl,tx,y+pad,lh)}}
+      else if(n==='card'){const px=28*s,py=22*s,d=Math.round(52*s),tx=x+px+d+22*s;pl=wrap(c,p,w-px*2-d-22*s);const inner=Math.max(d,pl.length*lh);rowH=inner+py*2;
+        if(draw){rr(c,x,y,w,rowH,22*s);c.fillStyle='rgba(255,253,246,.82)';c.fill();c.lineWidth=2*s;c.strokeStyle='#E0D5BA';c.stroke();rr(c,x+px,y+py+(inner-d)/2,d,d,14*s);c.fillStyle=SAGE;c.fill();c.fillStyle=G;c.font=F(700,Math.round(d*.5));c.textAlign='center';c.textBaseline='middle';c.fillText(String(i+1),x+px+d/2,y+py+inner/2+1);c.font=F(400,pf);c.fillStyle=o.textC;lines(c,pl,tx,y+py+(inner-pl.length*lh)/2,lh)}}
+      else{const bw=4*s,px=24*s;c.font=F(700,pf);const num=(i+1)+'.',nw=c.measureText(num).width+12*s;c.font=F(400,pf);const tx=x+bw+px+nw;pl=wrap(c,p,w-bw-px-nw);rowH=pl.length*lh;
+        if(draw){c.fillStyle=o.bar;c.fillRect(x,y,bw,rowH);c.font=F(700,pf);c.fillStyle=o.numC;lines(c,[num],x+bw+px,y,lh);c.font=F(400,pf);c.fillStyle=o.textC;lines(c,pl,tx,y,lh)}}
+      y+=rowH+(i<pts.length-1?g:0)});
+    if(n==='script'&&draw){c.fillStyle=o.rule;c.fillRect(x,y,w,2*s)}
+  }
+  if(o.quote){const st=o.qStyle,qf=Math.round(o.qSize*s),sf=Math.round(23*s),qlh=qf*1.42,bx=st==='box'?40*s:0,by=st==='box'?28*s:0,ind=st==='bar'?32*s:0,top=st==='rule'?24*s:0,qal=(st==='bar'||st==='rule')?'left':'center';
+    c.font=S(qf);const ql=wrap(c,'“'+o.quote+'”',w-bx*2-ind),srcH=o.source?sf*1.5+4*s:0,qh=by*2+top+ql.length*qlh+srcH,gq=(pts.length||head)?32*s:0,qy=o.pin?Math.max(y+gq,bot-qh):y+gq;
+    if(draw){const tx=qal==='center'?x+w/2:x+bx+ind;
+      if(st==='box'){rr(c,x,qy,w,qh,24*s);c.fillStyle=o.qBg;c.fill()}
+      if(st==='bar'){rr(c,x,qy,8*s,qh,4*s);c.fillStyle=o.qBar;c.fill()}
+      if(st==='rule'){c.fillStyle=o.rule;c.fillRect(x,qy,w,2*s)}
+      c.font=S(qf);c.fillStyle=o.qC;lines(c,ql,tx,qy+by+top,qlh,qal);
+      if(o.source){c.font=F(400,sf);c.fillStyle=o.qsC;lines(c,['('+o.source+')'],tx,qy+by+top+ql.length*qlh+4*s,sf*1.5,qal)}}
+    y=qy+qh}
+  return{fits:y<=bot+.5,end:y};
+}
+function fitS(c,o){for(let s=1;s>=.56;s-=.04)if(block(c,o,s,false).fits)return s;return .56}
+function fit(c,o){return block(c,o,fitS(c,o),true)}
+const khLine=d=>[d.khatib&&'Khatib: '+d.khatib,d.masjid].filter(Boolean).join(' · ');
+
+/* ---------- the five designs ---------- */
+const DRAW={
+arch(c,d){
+  c.fillStyle=G;c.fillRect(0,0,W,H);photo(c,d,0,0,W,H,d.blur,'#3E6B55');
+  c.fillStyle=grad(c,0,H,[[0,gr(d.shade)],[.3,gr(d.shade)],[.62,gr(.9)],[1,gr(.9)]]);c.fillRect(0,0,W,H);
+  kawung(c,0,700,'rgba(245,238,220,.08)');
+  [[70,210],[1010,130]].forEach(([x,l])=>{c.fillStyle='rgba(245,238,220,.45)';c.fillRect(x-1,0,2,l);diamond(c,x,l+7,22,CR2);c.fillStyle='rgba(245,238,220,.45)';c.fillRect(x-1,l+20,2,60);diamond(c,x,l+86,12,SAGE)});
+  brand(c,d,540,112,30,CR,'center');
+  c.font=F(500,30);ls(c,9.6);c.fillStyle=PALE;lines(c,['RINGKASAN'],540,176,40,'center');ls(c,0);
+  fitF(c,"Khutbah Jum'at",820,S,112);c.fillStyle=CR;lines(c,["Khutbah Jum'at"],540,214,130,'center');
+  if(d.dateLong){const p=pill(c,d.dateLong,540,360,30,{bg:CR,fg:G,px:34,py:12});diamond(c,540-p.w/2-30,360+p.h/2,14,CR2);diamond(c,540+p.w/2+30,360+p.h/2,14,CR2)}
+  c.font=F(400,28);c.fillStyle=PALE;lines(c,wrap(c,khLine(d),860).slice(0,1),540,446,40,'center');
+  const ax=60,ay=520,aw=960,ab=H-120,ry=210,arch=(x,y,w,r)=>{c.beginPath();c.moveTo(x,ab);c.lineTo(x,y+r);c.ellipse(x+w/2,y+r,w/2,r,0,Math.PI,Math.PI*2);c.lineTo(x+w,ab);c.closePath()};
+  arch(ax,ay,aw,ry);c.fillStyle=SAGE;c.fill();arch(ax+12,ay+12,aw-24,ry-10);c.fillStyle=CR;c.fill();
+  fit(c,{x:144,y:ay+130,w:792,h:ab-44-(ay+130),label:d.tema&&'Tema khutbah',labelC:MUTE,title:d.tema,titleC:G,tSize:52,divider:true,divC:SAGE,divD:G2,points:d.points,num:'circle',numBg:G,numFg:CR,textC:INK,pSize:30,gap:26,quote:d.quote,source:d.source,qStyle:'box',qBg:CR2,qC:G,qsC:MUTE,qSize:32,pin:true});
+  c.fillStyle=G;c.fillRect(0,H-120,W,120);c.font=F(400,26);c.fillStyle=PALE;lines(c,[d.handle],80,H-120,120,'left');c.font=S(32);c.fillStyle=CR2;lines(c,[d.tag],W-80,H-120,120,'right');
+},
+wave(c,d){
+  c.fillStyle=G;c.fillRect(0,0,W,H);photo(c,d,0,0,W,1000,d.blur,'#4A7A62');
+  c.fillStyle=grad(c,0,1000,[[0,gr(d.shade)],[.75,gr(0)],[1,gr(0)]]);c.fillRect(0,0,W,1000);
+  brand(c,d,80,92,28,CR,'left');c.font=S(32);c.fillStyle=CR2;lines(c,[d.tag],1000,72,40,'right');
+  c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=16;c.font=S(60);c.fillStyle=CR2;lines(c,['Ringkasan'],540,180,76,'center');
+  fitF(c,"Khutbah Jum'at",960,s=>F(800,s),116);c.shadowBlur=40;c.shadowOffsetY=10;c.fillStyle=WHITE;lines(c,["Khutbah Jum'at"],540,252,124,'center');c.shadowColor=G;c.shadowBlur=0;c.shadowOffsetY=6;lines(c,["Khutbah Jum'at"],540,252,124,'center');c.restore();
+  if(d.dateLong)pill(c,d.dateLong,540,408,30,{bg:G,fg:CR,stroke:CR,sw:5,px:40,py:14});
+  c.beginPath();c.ellipse(540,1000,780,210,0,0,Math.PI*2);c.fillStyle=SAGE;c.fill();
+  c.beginPath();c.moveTo(-240,H);c.lineTo(-240,1028);c.ellipse(540,1028,780,210,0,Math.PI,Math.PI*2);c.lineTo(1320,H);c.closePath();c.fillStyle=CR;c.fill();
+  fit(c,{x:88,y:910,w:904,h:H-150-910,label:d.tema&&(d.khatib?'Tema · Khatib: '+d.khatib:'Tema khutbah'),labelC:MUTE,title:d.tema,titleC:G,tSize:50,points:d.points,num:'script',numC:G2,rule:'#E0D5BA',textC:INK,pSize:30,gap:0,quote:d.quote,source:d.source,qStyle:'bar',qBar:SAGE,qC:G,qsC:MUTE,qSize:32,pin:true});
+  c.fillStyle=G;c.fillRect(0,H-110,W,110);segs(c,[{t:d.handle,f:F(400,26),c:PALE},{t:d.masjid,f:F(400,26),c:PALE}],540,H-55,SAGE);
+},
+light(c,d){
+  c.fillStyle=CR;c.fillRect(0,0,W,H);photo(c,d,0,0,W,H,d.blur,'#C9D8C4');
+  c.fillStyle=`rgba(245,238,220,${d.shade})`;c.fillRect(0,0,W,H);kawung(c,0,H,'rgba(31,77,58,.07)');
+  circle(c,40,0,560,SAGE);circle(c,-20,-60,540,G);c.globalAlpha=.55;circle(c,W,H,200,SAGE);c.globalAlpha=1;
+  brand(c,d,70,106,28,CR,'left');
+  c.font=F(500,40);c.fillStyle=INK;lines(c,['Ringkasan'],540,392,52,'center');
+  fitF(c,'KHUTBAH',888,s=>F(800,s),148);c.fillStyle=G;lines(c,['KHUTBAH'],540,438,156,'center');
+  if(d.dateLong)pill(c,d.dateLong,540,608,30,{bg:G,fg:CR,px:40,py:14});
+  c.font=F(400,28);c.fillStyle=MUTE;lines(c,wrap(c,khLine(d),880).slice(0,1),540,690,40,'center');
+  fit(c,{x:96,y:760,w:888,h:H-130-760,band:{bg:G2,label:PALE,title:CR},title:d.tema,tSize:44,points:d.points,num:'card',textC:INK,pSize:29,gap:16,quote:d.quote,source:d.source,qStyle:'plain',qC:G,qsC:MUTE,qSize:34,pin:true});
+  segs(c,[{t:d.handle,f:F(400,26),c:G},{t:d.tag,f:S(30),c:G}],540,H-70,G2);
+},
+glass(c,d){
+  c.fillStyle='#2F5A46';c.fillRect(0,0,W,H);photo(c,d,0,0,W,H,d.blur,'#557F69');
+  c.fillStyle=grad(c,0,H,[[0,gr(d.shade)],[.38,gr(0)],[.55,gr(0)],[1,gr(d.shade)]]);c.fillRect(0,0,W,H);
+  brand(c,d,72,100,28,CR,'left');if(d.dateShort)pill(c,d.dateShort,1008,74,24,{bg:'rgba(245,238,220,.92)',fg:G,px:24,py:10,al:'right'});
+  c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=16;c.font=S(58);c.fillStyle=CR2;lines(c,['Ringkasan'],72,176,74,'left');c.shadowBlur=28;c.font=F(800,104);c.fillStyle=WHITE;lines(c,['Khutbah',"Jum'at"],72,248,108,'left');c.restore();
+  const x0=56,cw=968,pad=52,bottom=H-150,top0=640;
+  const o={x:x0+pad,y:0,w:cw-pad*2,h:bottom-top0-pad*2,align:'left',label:d.tema&&(d.khatib?'Tema · Khatib: '+d.khatib:'Tema khutbah'),labelC:MUTE,title:d.tema,titleC:G,tSize:46,points:d.points,num:'circle',numBg:G,numFg:CR,textC:INK,pSize:28,gap:18,quote:d.quote,source:d.source,qStyle:'rule',rule:'#D9CDB0',qC:G,qsC:MUTE,qSize:30,pin:false};
+  const s=fitS(c,o),ch=block(c,o,s,false).end+pad*2,cy=bottom-ch;
+  if(ch>pad*2){c.save();c.shadowColor='rgba(10,30,20,.3)';c.shadowBlur=60;c.shadowOffsetY=24;rr(c,x0,cy,cw,ch,44);c.fillStyle=CR;c.fill();c.restore();
+    c.save();rr(c,x0,cy,cw,ch,44);c.clip();const L=layer(W,H,18,d);if(L)c.drawImage(L,0,0);c.fillStyle='rgba(245,238,220,.86)';c.fillRect(x0,cy,cw,ch);c.restore();
+    rr(c,x0,cy,cw,ch,44);c.lineWidth=2;c.strokeStyle='rgba(255,253,246,.7)';c.stroke();
+    o.y=cy+pad;o.h=ch-pad*2+1;block(c,o,s,true)}
+  c.font=F(400,26);c.fillStyle=CR;lines(c,wrap(c,[d.handle,d.masjid].filter(Boolean).join(' · '),640).slice(0,1),72,H-92,44,'left');c.font=S(30);c.fillStyle=CR2;lines(c,[d.tag],1008,H-92,44,'right');
+},
+frame(c,d){
+  c.fillStyle=G;c.fillRect(0,0,W,H);photo(c,d,0,0,W,H,d.blur,'#4A7A62');
+  c.fillStyle=grad(c,0,H,[[0,gr(d.shade)],[.3,gr(.25)],[.5,gr(.88)],[1,gr(.94)]]);c.fillRect(0,0,W,H);
+  rr(c,40,40,1000,1840,28);c.lineWidth=3;c.strokeStyle='rgba(232,220,192,.75)';c.stroke();
+  rr(c,54,54,972,1812,20);c.lineWidth=1;c.strokeStyle='rgba(232,220,192,.4)';c.stroke();
+  diamond(c,540,41,24,CR2);diamond(c,540,1879,24,CR2);
+  brand(c,d,540,136,26,CR,'center');
+  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=28;fitF(c,"Khutbah Jum'at",860,S,108);c.fillStyle=WHITE;lines(c,["Khutbah Jum'at"],540,176,124,'center');
+  c.shadowBlur=12;c.font=F(500,28);ls(c,8.4);c.fillStyle=CR2;lines(c,[('Ringkasan'+(d.dateShort?' · '+d.dateShort:'')).toUpperCase()],540,306,40,'center');ls(c,0);c.restore();
+  fit(c,{x:110,y:880,w:860,h:H-150-880,label:d.tema&&'Tema khutbah',labelPill:{bg:CR,fg:G},title:d.tema,titleC:WHITE,tSize:48,sub:khLine(d),subC:PALE,points:d.points,num:'bar',bar:SAGE,numC:CR2,textC:CR,pSize:28,gap:18,quote:d.quote,source:d.source,qStyle:'box',qBg:'rgba(245,238,220,.94)',qC:G,qsC:MUTE,qSize:30,pin:true});
+  segs(c,[{t:d.handle,f:F(400,24),c:PALE},{t:d.tag,f:S(28),c:CR2}],540,H-104,SAGE);
+}};
+
+/* ---------- state ---------- */
+const design=()=>document.querySelector('input[name=design]:checked').value;
+function data(){const v=i=>$(i).value.trim(),dt=$('tgl').value;let dl='',ds='';if(/^\d{4}-\d{2}-\d{2}$/.test(dt)){const[Y,M,D]=dt.split('-').map(Number),o=new Date(Y,M-1,D);dl=o.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});ds=o.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+  return{dateLong:dl,dateShort:ds,khatib:v('khatib'),masjid:v('masjid'),tema:v('tema'),points:$('poin').value.split('\n').map(t=>t.replace(/^\s*(\d+[.)]|[-•*])\s*/,'').trim()).filter(Boolean).slice(0,5),quote:v('kutipan').replace(/^["“]+|["”]+$/g,''),source:v('sumber').replace(/^\(|\)$/g,''),brand:v('akun'),handle:v('handle'),tag:v('tagar'),fx:+$('fx').value/100,fy:+$('fy').value/100}}
+const out=$('out');let raf=0,tt=0;
+function drawOn(c,id,d){c.save();DRAW[id](c,{...d,blur:+cfg[id].blur,shade:+cfg[id].shade/100});c.restore()}
+function render(){const c=out.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);drawOn(c,design(),data())}
+function thumbs(){const d=data();DESIGNS.forEach(D=>{const cv=$('t-'+D.id),c=cv.getContext('2d');c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.clearRect(0,0,W,H);drawOn(c,D.id,d)})}
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;try{render()}catch(e){console.error(e)}});clearTimeout(tt);tt=setTimeout(()=>{try{thumbs()}catch(e){console.error(e)}},300);$('manual').hidden=true}
+function save(){try{const s={design:design(),cfg};FIELDS.forEach(i=>s[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function syncSliders(){const k=cfg[design()];$('blur').value=k.blur;$('shade').value=k.shade}
+function nextFriday(){const t=new Date();t.setDate(t.getDate()+(5-t.getDay()+7)%7);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){FIELDS.forEach(i=>{if(typeof s[i]==='string')$(i).value=s[i]});if(s.cfg)DESIGNS.forEach(D=>{if(s.cfg[D.id])cfg[D.id]={...cfg[D.id],...s.cfg[D.id]}});const r=s.design&&$('d-'+s.design);if(r)r.checked=true}}catch(e){}
+if(!$('tgl').value)$('tgl').value=nextFriday();
+syncSliders();
+
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',e=>{const t=e.target;if(t.id==='blur'||t.id==='shade')cfg[design()][t.id]=+t.value;if(t.name==='design')syncSliders();save();schedule()});
+$('form').addEventListener('change',e=>{if(e.target.name==='design'){syncSliders();save();schedule()}});
+$('clear').addEventListener('click',()=>{['khatib','masjid','tema','poin','kutipan','sumber'].forEach(i=>$(i).value='');save();schedule();$('tema').focus()});
+$('sample').addEventListener('click',()=>{['khatib','masjid','tema','poin','kutipan','sumber'].forEach(i=>$(i).value=$(i).defaultValue);save();schedule()});
+
+/* ---------- photo ---------- */
+function loadFile(f){if(!f||!/^image\//.test(f.type)){msg('Pilih file gambar (JPG atau PNG).');return}const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=url;img=im;imgId++;cache.clear();$('thumb').src=url;$('fname').textContent=f.name||'Foto';$('photoOn').hidden=false;$('fx').value=50;$('fy').value=50;save();msg('');schedule()};im.onerror=()=>{URL.revokeObjectURL(url);msg('Foto ini tidak bisa dibuka. Coba simpan ulang sebagai JPG atau PNG.')};im.src=url}
+$('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+const dz=$('drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+document.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();loadFile(it.getAsFile())}});
+$('rmPhoto').addEventListener('click',()=>{img=null;cache.clear();if(photoURL)URL.revokeObjectURL(photoURL);photoURL='';$('photoOn').hidden=true;schedule()});
+
+/* ---------- download ---------- */
+const msg=t=>{$('msg').textContent=t};
+let dl;const dlP=(window.claude&&window.claude.use)?window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{dl=null}):Promise.resolve(dl=null);
+const fname=ext=>`ringkasan-khutbah-${$('tgl').value||'jumat'}.${ext}`;
+const blobOf=(type)=>new Promise(r=>{render();out.toBlob(r,type,.92)});
+let manualURL='';
+async function showManual(){const b=await blobOf('image/png');if(manualURL)URL.revokeObjectURL(manualURL);manualURL=URL.createObjectURL(b);$('manualImg').src=manualURL;$('manual').hidden=false}
+async function download(ext){if(!img)msg('Catatan: belum ada foto, latar memakai warna polos.');
+  if(dl===undefined)await Promise.race([dlP,new Promise(r=>setTimeout(r,2500))]);
+  const b=await blobOf(ext==='png'?'image/png':'image/jpeg');
+  if(!dl){if(!window.claude){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname(ext);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Gambar diunduh: '+fname(ext));return}msg('Unduhan langsung tidak tersedia di sini. Simpan gambar di bawah secara manual.');showManual();return}
+  try{await dl.save({filename:fname(ext),data:b});msg('Gambar tersimpan: '+fname(ext))}
+  catch(e){const code=e&&e.code;if(code==='declined')msg('Unduhan dibatalkan.');else if(code==='rate_limited')msg('Tunggu sebentar, lalu coba lagi.');else{msg('Unduhan gagal. Simpan gambar di bawah secara manual.');showManual()}}}
+$('png').addEventListener('click',()=>download('png'));
+$('jpg').addEventListener('click',()=>download('jpg'));
+$('showManual').addEventListener('click',showManual);
+
+/* ---------- fonts, then first paint ---------- */
+schedule();
+const fl=['400 30px Lexend','500 30px Lexend','600 30px Lexend','700 30px Lexend','800 30px Lexend','400 40px Courgette'].map(f=>document.fonts?document.fonts.load(f).catch(()=>{}):0);
+Promise.race([Promise.all(fl),new Promise(r=>setTimeout(r,3000))]).then(schedule);
+if(document.fonts)document.fonts.addEventListener('loadingdone',schedule);
+}
+</script>
+
+</body>
+</html>
